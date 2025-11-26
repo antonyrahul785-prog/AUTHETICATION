@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register and Login</title>
+</head>
+<body>
+
+  <h2>Register</h2>
+  <form id="registerForm">
+    Name: <input type="text" id="rname"><br><br>
+    Email: <input type="email" id="remail"><br><br>
+    Password: <input type="password" id="rpass"><br><br>
+    <button type="button" onclick="register()">Register</button>
+  </form>
+
+  <h2>Login</h2>
+  <form id="loginForm">
+    Email: <input type="email" id="lemail"><br><br>
+    Password: <input type="password" id="lpass"><br><br>
+    <button type="button" onclick="login()">Login</button>
+  </form>
+
+  <script>
+    function register() {
+      localStorage.setItem("email", document.getElementById("remail").value);
+      localStorage.setItem("pass", document.getElementById("rpass").value);
+      alert("Registered successfully!");
+    }
+
+    function login() {
+      let email = document.getElementById("lemail").value;
+      let pass = document.getElementById("lpass").value;
+
+      if (email === localStorage.getItem("email") && pass === localStorage.getItem("pass")) {
+        alert("Login successful!");
+      } else {
+        alert("Invalid login!");
+      }
+    }
+  </script>
+
+</body>
+</html>
